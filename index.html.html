@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Line Jump - Interactive</title>
+    <meta name="description" content="A beautiful interactive mathematical animation demonstrating a number line jump exercise.">
+    <style>
+:root {
+    --bg-color: #0f172a;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --accent-glow: #38bdf8;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    --blue-die-1: #2563eb;
+    --blue-die-2: #60a5fa;
+    --red-die-1: #dc2626;
+    --red-die-2: #f87171;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    position: relative;
+    padding-bottom: 2rem;
+}
+
+.background-elements {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.5;
+    animation: float 20s infinite ease-in-out alternate;
+}
+
+.orb-1 {
+    width: 400px;
+    height: 400px;
+    background: #3b82f6;
+    top: -100px;
+    left: -100px;
+}
+
+.orb-2 {
+    width: 300px;
+    height: 300px;
+    background: #ef4444;
+    bottom: 10%;
+    right: -50px;
+    animation-delay: -5s;
+}
+
+.orb-3 {
+    width: 500px;
+    height: 500px;
+    background: #8b5cf6;
+    top: 40%;
+    left: 30%;
+    animation-delay: -10s;
+    opacity: 0.3;
+}
+
+@keyframes float {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate(50px, 30px) scale(1.1);
+    }
+
+    100% {
+        transform: translate(-30px, 50px) scale(0.9);
+    }
+}
+
+.header {
+    text-align: center;
+    padding: 3rem 1rem 1.5rem;
+}
+
+.title {
+    font-size: 3rem;
+    font-weight: 700;
+    background: linear-gradient(to right, #60a5fa, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+    letter-spacing: -1px;
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    color: #e2e8f0;
+    font-weight: 400;
+}
+
+.main-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    box-shadow: var(--glass-shadow);
+    padding: 2rem;
+    width: 100%;
+}
+
+.dice-container {
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    margin-bottom: 3rem;
+}
+
+.die-wrapper {
+    text-align: center;
+}
+
+.die {
+    width: 90px;
+    height: 90px;
+    border-radius: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: white;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    margin: 0 auto 1rem;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.die-label {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.blue-die {
+    background: linear-gradient(135deg, var(--blue-die-1), var(--blue-die-2));
+}
+
+.red-die {
+    background: linear-gradient(135deg, var(--red-die-1), var(--red-die-2));
+}
+
+.die.rolling {
+    animation: roll 0.4s infinite linear;
+}
+
+@keyframes roll {
+    0% {
+        transform: rotate(0deg) scale(1.1);
+    }
+
+    25% {
+        transform: rotate(90deg) scale(1.1);
+    }
+
+    50% {
+        transform: rotate(180deg) scale(1.1);
+    }
+
+    75% {
+        transform: rotate(270deg) scale(1.1);
+    }
+
+    100% {
+        transform: rotate(360deg) scale(1.1);
+    }
+}
+
+.board-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 4rem;
+    margin-bottom: 1rem;
+}
+
+.number-line-container {
+    position: relative;
+    width: 100%;
+    min-width: 1200px;
+    height: 150px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding-bottom: 25px;
+    border-bottom: 3px solid #64748b;
+}
+
+.tick {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.tick::before {
+    content: '';
+    position: absolute;
+    bottom: -28px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 12px;
+    background-color: #64748b;
+}
+
+.finish-line-marker {
+    position: absolute;
+    bottom: -28px;
+    transform: translateX(-50%);
+    font-weight: 700;
+    color: #0f172a;
+    font-size: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 20;
+}
+
+.finish-line-marker::before {
+    content: 'Finish line';
+    color: #ffffff;
+    position: absolute;
+    top: -90px;
+    transform: rotate(-90deg);
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.finish-line-marker::after {
+    content: '';
+    display: block;
+    width: 4px;
+    height: 60px;
+    background-color: #0f172a;
+}
+
+.stickman {
+    position: absolute;
+    width: 30px;
+    height: 60px;
+    bottom: 28px;
+    left: 0;
+    z-index: 10;
+    transform: translateX(-50px);
+}
+
+.arrow-svg {
+    position: absolute;
+    bottom: 28px;
+    left: 0;
+    width: 100%;
+    height: 150px;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.action-bar {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.primary-btn {
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    color: white;
+    border: none;
+    padding: 1.25rem 3.5rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+    transition: all 0.3s ease;
+    font-family: 'Outfit', sans-serif;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.primary-btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.6);
+}
+
+.primary-btn:disabled {
+    background: #475569;
+    box-shadow: none;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.data-table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.glass-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.glass-table th,
+.glass-table td {
+    padding: 1.25rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-table th {
+    background: rgba(255, 255, 255, 0.05);
+    color: #cbd5e1;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+}
+
+.glass-table tr {
+    transition: background 0.3s;
+}
+
+.glass-table td {
+    color: #f8fafc;
+    font-size: 1.1rem;
+}
+
+.pattern-col {
+    width: 50%;
+}
+
+.footer {
+    text-align: center;
+    padding: 3rem;
+    color: var(--text-secondary);
+    opacity: 0.7;
+}
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+    
+    <header class="header">
+        <h1 class="title">Number Line Simulation</h1>
+        <p class="subtitle" id="round-text">Round 1</p>
+    </header>
+
+    <main class="main-container">
+        <section class="glass-panel interactive-board">
+            
+            <div class="dice-container">
+                <div class="die-wrapper">
+                    <div class="die blue-die" id="blue-die">?</div>
+                    <span class="die-label">Start Position</span>
+                </div>
+                <div class="die-wrapper">
+                    <div class="die red-die" id="red-die">?</div>
+                    <span class="die-label">Jump Step</span>
+                </div>
+            </div>
+            
+            <div class="board-wrapper">
+                <div class="number-line-container" id="number-line-container">
+                    <svg class="arrow-svg" id="arrow-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+                    <div class="stickman" id="stickman">
+                        <svg viewBox="0 0 100 200" width="100%" height="100%">
+                            <!-- Head -->
+                            <circle cx="50" cy="40" r="18" fill="white" stroke="white" stroke-width="2"/>
+                            <!-- Body -->
+                            <line x1="50" y1="58" x2="50" y2="120" stroke="white" stroke-width="6" stroke-linecap="round"/>
+                            <!-- Arms -->
+                            <path d="M 20 80 Q 50 60 80 80" stroke="white" stroke-width="6" fill="transparent" stroke-linecap="round"/>
+                            <!-- Legs -->
+                            <line x1="50" y1="120" x2="25" y2="170" stroke="white" stroke-width="6" stroke-linecap="round"/>
+                            <line x1="50" y1="120" x2="75" y2="170" stroke="white" stroke-width="6" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="action-bar">
+                <button id="roll-btn" class="primary-btn">Roll For Round 1</button>
+            </div>
+            
+            <div class="data-table-container">
+                <table class="glass-table" id="data-table">
+                    <thead>
+                        <tr>
+                            <th>Round</th>
+                            <th>Start Position</th>
+                            <th>Step Size</th>
+                            <th class="pattern-col">Number Pattern</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr id="row-1">
+                            <td>Round 1</td>
+                            <td class="start-cell"></td>
+                            <td class="step-cell"></td>
+                            <td class="pattern-cell"></td>
+                        </tr>
+                        <tr id="row-2">
+                            <td>Round 2</td>
+                            <td class="start-cell"></td>
+                            <td class="step-cell"></td>
+                            <td class="pattern-cell"></td>
+                        </tr>
+                        <tr id="row-3">
+                            <td>Round 3</td>
+                            <td class="start-cell"></td>
+                            <td class="step-cell"></td>
+                            <td class="pattern-cell"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Interactive Physics Engine - Number Line Jump</p>
+    </footer>
+
+    <script>
+document.addEventListener("DOMContentLoaded", () => {
+    const numberLine = document.getElementById("number-line-container");
+    const stickman = document.getElementById("stickman");
+    const blueDie = document.getElementById("blue-die");
+    const redDie = document.getElementById("red-die");
+    const rollBtn = document.getElementById("roll-btn");
+    const roundText = document.getElementById("round-text");
+    const arrowSvg = document.getElementById("arrow-svg");
+
+    const MAX_NUM = 40;
+    
+    // Generate tick marks spanning evenly
+    for (let i = 0; i <= MAX_NUM; i++) {
+        const tick = document.createElement("div");
+        tick.className = "tick";
+        tick.id = `tick-${i}`;
+        tick.innerText = i;
+        numberLine.appendChild(tick);
+    }
+
+    const finishMarker = document.createElement("div");
+    finishMarker.className = "finish-line-marker";
+    numberLine.appendChild(finishMarker);
+
+    function positionFinishLine() {
+        const tick40 = document.getElementById("tick-40");
+        const tick39 = document.getElementById("tick-39");
+        if (tick40 && tick39) {
+            const spacing = tick40.offsetLeft - tick39.offsetLeft;
+            finishMarker.style.left = `${tick40.offsetLeft + spacing / 2}px`;
+        }
+    }
+    
+    // Defer placing until numbers have layout
+    setTimeout(positionFinishLine, 50);
+    
+    const predetermined = [
+        { start: 2, step: 4 },
+        { start: 3, step: 2 },
+        { start: 1, step: 3 }
+    ];
+
+    let currentRoundIdx = 0;
+    let currentPos = -1;
+
+    function getXPos(num) {
+        if (num < 0) return -40; // Initial Arbitrary Left offset
+        const tick = document.getElementById(`tick-${num}`);
+        if (!tick) {
+            const spacing = numberLine.offsetWidth / MAX_NUM;
+            return (num * spacing) - (stickman.offsetWidth / 2);
+        }
+        return tick.offsetLeft + (tick.offsetWidth / 2) - (stickman.offsetWidth / 2);
+    }
+
+    stickman.style.transform = `translate(${getXPos(currentPos)}px, 0px)`;
+
+    function wait(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+    function animateDie(dieEl, finalNum, ms) {
+        return new Promise(resolve => {
+            dieEl.classList.add("rolling");
+            const interval = setInterval(() => {
+                dieEl.innerText = Math.floor(Math.random() * 6) + 1;
+            }, 50);
+
+            setTimeout(() => {
+                clearInterval(interval);
+                dieEl.classList.remove("rolling");
+                dieEl.innerText = finalNum;
+                dieEl.style.transform = "scale(1.2)";
+                setTimeout(() => dieEl.style.transform = "scale(1)", 150);
+                resolve();
+            }, ms);
+        });
+    }
+
+    function createArrow(startNum, endNum, isFinal) {
+        const startX = getXPos(startNum) + stickman.offsetWidth/2;
+        const endX = getXPos(endNum) + stickman.offsetWidth/2;
+        
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        const controlY = -60; 
+        const d = `M ${startX} 150 Q ${(startX+endX)/2} ${150+controlY} ${endX} 150`;
+        
+        const color = isFinal ? "#f87171" : "#94a3b8";
+        
+        path.setAttribute("d", d);
+        path.setAttribute("fill", "transparent");
+        path.setAttribute("stroke", color);
+        path.setAttribute("stroke-width", "3");
+        path.setAttribute("stroke-dasharray", "6,6");
+        
+        const arrowHead = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+        arrowHead.setAttribute("points", `0,-6 12,0 0,6`);
+        arrowHead.setAttribute("fill", color);
+        const angle = Math.atan2(150 - (150+controlY), endX - (startX+endX)/2) * 180 / Math.PI;
+        arrowHead.setAttribute("transform", `translate(${endX}, 150) rotate(${angle})`);
+
+        arrowSvg.appendChild(path);
+        arrowSvg.appendChild(arrowHead);
+    }
+    
+    function clearArrows() {
+        arrowSvg.innerHTML = "";
+    }
+
+    function jumpTo(targetNum, arcHeight = 60) {
+        return new Promise(resolve => {
+            const startX = getXPos(currentPos);
+            const targetX = getXPos(targetNum);
+            const duration = 600;
+            const startTime = performance.now();
+
+            function animate(time) {
+                let p = (time - startTime) / duration;
+                if (p > 1) p = 1;
+
+                const x = startX + (targetX - startX) * p;
+                const pathY = Math.sin(p * Math.PI) * -arcHeight;
+
+                stickman.style.transform = `translate(${x}px, ${pathY}px)`;
+
+                if (p < 1) {
+                    requestAnimationFrame(animate);
+                } else {
+                    currentPos = targetNum;
+                    resolve();
+                }
+            }
+            requestAnimationFrame(animate);
+        });
+    }
+
+    async function executeRound() {
+        if (currentRoundIdx > 2) return;
+        
+        rollBtn.disabled = true;
+        rollBtn.innerText = "Simulation Running...";
+        clearArrows();
+        
+        const roundData = predetermined[currentRoundIdx];
+        roundText.innerText = `Round ${currentRoundIdx + 1}`;
+
+        document.querySelectorAll("tbody tr").forEach(tr => tr.style.background = "transparent");
+        const row = document.getElementById(`row-${currentRoundIdx + 1}`);
+        row.style.background = "rgba(255,255,255,0.05)";
+
+        await wait(200);
+        await animateDie(blueDie, roundData.start, 800);
+        row.querySelector(".start-cell").innerText = roundData.start;
+        
+        await wait(400);
+        await animateDie(redDie, roundData.step, 800);
+        row.querySelector(".step-cell").innerText = roundData.step;
+
+        await wait(500);
+
+        // Intial positioning jump
+        const isArc = currentPos === -1 ? 40 : 60; // smaller arc if coming from offscreen
+        await jumpTo(roundData.start, isArc);
+
+        let patternStr = `${currentPos}`;
+        row.querySelector(".pattern-cell").innerText = patternStr;
+
+        await wait(400);
+
+        while (true) {
+            let nextPos = currentPos + roundData.step;
+            let isFinal = nextPos > MAX_NUM;
+
+            createArrow(currentPos, nextPos, isFinal);
+            await jumpTo(nextPos, 70);
+
+            if (nextPos <= MAX_NUM) {
+                patternStr += `, ${nextPos}`;
+                row.querySelector(".pattern-cell").innerText = patternStr;
+            }
+
+            if (nextPos >= MAX_NUM) break;
+            
+            await wait(200);
+        }
+
+        currentRoundIdx++;
+        if (currentRoundIdx < 3) {
+            rollBtn.innerText = `Roll For Round ${currentRoundIdx + 1}`;
+            rollBtn.disabled = false;
+        } else {
+            rollBtn.innerText = "Simulation Completed";
+            rollBtn.disabled = true;
+        }
+    }
+
+    rollBtn.addEventListener("click", executeRound);
+    
+    window.addEventListener("resize", () => {
+        stickman.style.transform = `translate(${getXPos(currentPos)}px, 0px)`;
+        clearArrows(); 
+        positionFinishLine();
+    });
+});
+    </script>
+</body>
+</html>
